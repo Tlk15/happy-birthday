@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С Днём рождения!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="cover" class="screen">
+    <h1>Тебе пришло поздравление</h1>
+    <button id="openBtn">Открыть подарок</button>
+  </div>
+
+  <main id="card" class="screen hidden">
+    <h1 class="bounce">С Днём рождения!</h1>
+    <p>Пусть этот год принесёт больше тёплых встреч, лёгких решений и крутых моментов.</p>
+    <button id="confettiBtn">Ещё конфетти</button>
+  </main>
+
+  <canvas id="confetti"></canvas>
+  <audio id="music" src="music.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
