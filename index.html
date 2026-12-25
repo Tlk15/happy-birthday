@@ -1167,7 +1167,7 @@
       <div class="notif-sub">От: таинственный фанат</div>
       <button id="receiveBtn" class="receive-btn">Получить</button>
     </div>
-    <div style="position:absolute;bottom:10px;right:12px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.6);font-family:monospace;">v16</div>
+    <div style="position:absolute;bottom:10px;right:12px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.6);font-family:monospace;">v17</div>
   </div>
 
   <div id="suplexCutin"><img id="suplexCutinImg" src="" alt="СУПЕРУДАР" /><div class="comic-step" id="suplexComicStep">1 / 4</div><div class="cutin-caption" id="suplexCutinCaption">ПРОГИБ!</div><div class="cutin-flash"></div></div><div class="cutin-flash"></div></div>
@@ -2492,7 +2492,7 @@ function endFight(heroWon) {
     AudioEngine.playKOSfx();
     showBanner('K.O.!', () => {
       if (activeEnemy === 'romeo') {
-        AudioEngine.playTrack('kylie', { volume: 0.48, fadeMs: 2200, restart: true });
+        setTimeout(() => AudioEngine.playTrack('kylie', { volume: 0.48, fadeMs: 2400, restart: true }), 2500);
         // После победы над Ромео — фраза про очки, лежачий Ромео остаётся позади, город меняется -> Джульетта
         startDialog([
           { who: 'anapiya', text: 'Скажи спасибо, что очки не сломала!' }
