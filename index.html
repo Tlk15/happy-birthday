@@ -363,8 +363,6 @@
     0% { transform: skewX(-10deg) scale(1.85); opacity: 0; }
     100% { transform: skewX(-10deg) scale(1); opacity: 1; }
   }
-    100% { transform: skewX(-10deg) scale(1); opacity: 1; }
-  }
 
   .fighter.enemy.ko img {
     transform: rotate(84deg) translate(26px, 18px) !important;
@@ -1169,7 +1167,7 @@
       <div class="notif-sub">От: таинственный фанат</div>
       <button id="receiveBtn" class="receive-btn">Получить</button>
     </div>
-    <div style="position:absolute;bottom:10px;right:12px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.6);font-family:monospace;">v13</div>
+    <div style="position:absolute;bottom:10px;right:12px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.6);font-family:monospace;">v16</div>
   </div>
 
   <div id="suplexCutin"><img id="suplexCutinImg" src="" alt="СУПЕРУДАР" /><div class="comic-step" id="suplexComicStep">1 / 4</div><div class="cutin-caption" id="suplexCutinCaption">ПРОГИБ!</div><div class="cutin-flash"></div></div><div class="cutin-flash"></div></div>
@@ -1295,9 +1293,7 @@ const AudioEngine = (() => {
   let cityNoiseGain = null;
 
   const tracks = {
-    nature: new Audio('nature.mp3'),
-    beka:   new Audio('beka.mp3'),
-    city:   new Audio('city.mp3'),
+    stay:   new Audio('stay.mp3'),
     kylie:  new Audio('kylie.mp3'),
     boss:   new Audio('boss.mp3'),
     ending: new Audio('ending.mp3'),
@@ -1410,7 +1406,7 @@ const AudioEngine = (() => {
     if (a.paused) {
       const p = a.play();
       if (p && p.catch) p.catch(() => {
-        if (name === 'city') startCityFallback();
+        /* city fallback disabled */
       });
     }
     fadeTo(a, vol, fadeMs, false);
@@ -1533,7 +1529,7 @@ const AudioEngine = (() => {
     muted = !muted;
     Object.values(tracks).forEach(a => { a.muted = muted; });
     if (muted) stopCityFallback();
-    else if (currentTrack === 'city') startCityFallback();
+    /* city fallback disabled */
     const btn = document.getElementById('muteBtn');
     if (btn) {
       btn.textContent = muted ? '🔇' : '🔊';
@@ -1812,7 +1808,7 @@ function stopRunControls() {
 receiveBtn.addEventListener('click', () => {
   AudioEngine.ensureCtx();
   AudioEngine.btnClick();
-  AudioEngine.playTrack('nature', { volume: 0.45, fadeMs: 1200, restart: true });
+  AudioEngine.playTrack('stay', { volume: 0.48, fadeMs: 2400, restart: true });
   introScreen.classList.add('hidden');
   mode = 'cutscene';
   startParkSageScene();
@@ -1877,7 +1873,6 @@ function startParkSageScene() {
 }
 
 function startBekaScene() {
-  AudioEngine.playTrack('beka', { volume: 0.45, fadeMs: 1100, restart: true });
   const w = gameWidth();
   sageEl.style.transition = 'left 0.55s ease, opacity 0.55s ease';
   sageEl.style.left = `-190px`;
@@ -1943,7 +1938,6 @@ function startBekaScene() {
         bekaEl.classList.add('hidden');
         bekaEl.classList.remove('running-bob');
         letterEl.style.opacity = '0';
-        AudioEngine.playTrack('city', { volume: 0.45, fadeMs: 1000, restart: true });
         startRunSegment('park', 480, 'Иди вперёд! ▶', arriveAtCity);
       }, 920);
     });
@@ -2348,7 +2342,8 @@ function startFight(who) {
 
   AudioEngine.playFightSfx();
   if (who === 'romeo') {
-    AudioEngine.playTrack('beka', { volume: 0.50, fadeMs: 350, seek: 60 });
+    // stay.mp3 продолжает играть непрерывно во время боя с Ромео
+    AudioEngine.playTrack('stay', { volume: 0.50, fadeMs: 400, restart: false });
   } else {
     // Босс-трек играет НЕПРЕРЫВНО все 3 попытки (не сбрасываем, если уже играет)
     AudioEngine.playTrack('boss', { volume: 0.52, fadeMs: 350, restart: (bekaAttempts === 1) });
@@ -2549,6 +2544,7 @@ function endFight(heroWon) {
               letterEl.style.transform = 'scale(1.15) rotate(-6deg)';
               spawnPopText('✨', Math.max(10, enemyX - 88) + 120, 34, '#ffd447');
               openLetterBtnWrap.classList.add('show');
+              AudioEngine.playTrack('ending', { volume: 0.50, fadeMs: 2800, restart: true });
             }, 420);
           }, 720);
         }, 500);
@@ -2622,8 +2618,6 @@ function performSuplex() {
       suplexCutin.classList.add('show');
       void suplexCutin.offsetWidth;
       suplexCutin.classList.add('panel-enter');
-      if (idx === 0) AudioEngine.duck('boss', 0.14, 300);
-      AudioEngine.epicPanel(idx);
       triggerShake();
       if (idx === 3) {
         setTimeout(() => triggerShake(), 260);
@@ -2659,6 +2653,7 @@ function performSuplex() {
               letterEl.style.transform = 'scale(1.15) rotate(-6deg)';
               spawnPopText('✨', Math.max(10, enemyX + 45) + 104, 34, '#ffd447');
               openLetterBtnWrap.classList.add('show');
+              AudioEngine.playTrack('ending', { volume: 0.50, fadeMs: 2800, restart: true });
             }, 420);
           }, 680);
         }, 420);
@@ -2675,7 +2670,8 @@ superBtn.addEventListener('pointerdown', (e) => {
 
 openLetterBtn.addEventListener('click', () => {
   AudioEngine.treasureChest();
-  setTimeout(() => AudioEngine.playTrack('ending', { volume: 0.45, fadeMs: 1800, restart: true }), 1500);
+  AudioEngine.duck('ending', 0.22, 250);
+  setTimeout(() => AudioEngine.duck('ending', 0.55, 1600), 1400);
   openLetterBtnWrap.classList.remove('show');
   letterOverlay.classList.add('open');
   setTimeout(() => {
