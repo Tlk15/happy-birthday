@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>Поздравление для Анапии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #22161b;
@@ -792,118 +795,226 @@
   }
   #openLetterBtn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
 
-  /* ===== АНИМАЦИЯ ОТКРЫТИЯ ПИСЬМА ===== */
+  /* ===== ЛЮБОВНОЕ ПИСЬМО XVI ВЕКА (ФИНАЛ) ===== */
   #letterOverlay {
     position: absolute;
     inset: 0;
     z-index: 55;
-    background: rgba(18, 12, 28, 0.72);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background:
+      radial-gradient(circle at 50% 24%, rgba(224, 164, 96, 0.18), transparent 58%),
+      radial-gradient(circle at 76% 78%, rgba(168, 42, 62, 0.20), transparent 52%),
+      rgba(22, 12, 14, 0.86);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 22px;
+    padding: 18px 16px max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
+    gap: 14px;
   }
   #letterOverlay.open { display: flex; }
-  .env-stage {
+
+  .love-sheet-wrap {
     position: relative;
     width: 100%;
-    max-width: 310px;
-    height: 290px;
+    max-width: 348px;
+    flex: 1;
+    max-height: 620px;
     display: flex;
-    align-items: flex-end;
-    justify-content: center;
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.55s ease 0.18s;
   }
-  .env-body {
-    position: relative;
-    width: 280px; height: 170px;
-    background: #ffe8a3;
-    border: 4px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
-    z-index: 2;
+  #letterOverlay.unfolded .love-sheet-wrap {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
-  .env-flap {
+  .love-sheet-wrap::before {
+    content: '';
     position: absolute;
-    top: -4px; left: -4px; right: -4px;
-    height: 92px;
-    background: #ffd447;
-    border: 4px solid var(--ink);
-    clip-path: polygon(0 0, 100% 0, 50% 96%);
-    transform-origin: top center;
-    transition: transform 0.65s ease;
+    left: -5px;
+    right: 5px;
+    top: 10px;
+    bottom: -4px;
+    background: #e2ceaa;
+    border: 2px solid #5e3824;
+    box-shadow: 7px 10px 0 rgba(10, 4, 6, 0.55);
+    z-index: 0;
+  }
+  .love-sheet {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background:
+      repeating-linear-gradient(0deg, rgba(140, 102, 54, 0.025) 0px, rgba(140, 102, 54, 0.025) 3px, transparent 3px, transparent 6px),
+      linear-gradient(180deg, #faf3e0 0%, #f5e9ca 50%, #f8efd6 100%);
+    border: 3px solid #5e3824;
+    outline: 1px solid #ba925c;
+    outline-offset: -7px;
+    overflow: hidden;
+  }
+  .love-sheet::after {
+    content: '';
+    position: absolute;
+    left: 16px; right: 16px; top: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(186, 146, 92, 0.35), transparent);
+    pointer-events: none;
     z-index: 4;
   }
-  #letterOverlay.unfolded .env-flap {
-    transform: rotateX(180deg);
-    z-index: 1;
-  }
-  .env-seal {
+  .love-corner {
     position: absolute;
-    top: 66px; left: 50%;
-    transform: translateX(-50%);
-    width: 34px; height: 34px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 3px solid var(--ink);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid #ba925c;
+    pointer-events: none;
     z-index: 5;
-    transition: opacity 0.35s ease, transform 0.35s ease;
   }
-  #letterOverlay.unfolded .env-seal {
-    opacity: 0;
-    transform: translateX(-50%) scale(0.4);
-  }
-  .letter-paper {
-    position: absolute;
-    bottom: 24px;
-    width: 252px;
-    min-height: 195px;
-    background: #fffdf5;
-    border: 4px solid var(--ink);
-    box-shadow: 4px 4px 0 rgba(34,22,27,0.25);
-    padding: 20px 18px;
+  .love-corner.tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+  .love-corner.tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+  .love-corner.bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+  .love-corner.br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+  .love-header {
+    padding: 16px 20px 10px;
     text-align: center;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    z-index: 3;
-    transform: translateY(30px) scale(0.92);
-    opacity: 0;
-    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.45s ease 0.35s;
+    flex-shrink: 0;
   }
-  #letterOverlay.unfolded .letter-paper {
-    transform: translateY(-70px) scale(1);
-    opacity: 1;
+  .love-header h2 {
+    font-family: 'Marck Script', 'Segoe Script', 'Brush Script MT', Georgia, cursive;
+    font-size: 35px;
+    font-weight: 400;
+    color: #80182a;
+    line-height: 1.15;
+    margin: 0;
+    text-shadow: 0 1px 0 rgba(255, 250, 236, 0.8);
   }
-  .letter-paper h2 {
-    font-size: 24px;
-    font-weight: 900;
-    color: var(--accent);
-    margin-bottom: 10px;
+  .love-divider {
+    position: relative;
+    height: 1px;
+    background: #ba925c;
+    margin: 6px 28px 0;
   }
-  .letter-paper p {
-    font-size: 15px;
+  .love-divider::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    background: #80182a;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .love-scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 20px 18px;
+    color: #42261a;
+    font-family: 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.48;
+  }
+  .love-scroll::-webkit-scrollbar { width: 5px; }
+  .love-scroll::-webkit-scrollbar-track { background: transparent; }
+  .love-scroll::-webkit-scrollbar-thumb { background: rgba(186, 146, 92, 0.55); border-radius: 3px; }
+
+  .love-scroll p {
+    margin: 0 0 12px;
+  }
+  .love-scroll p.love-greet {
+    font-family: 'Marck Script', 'Segoe Script', Georgia, cursive;
+    font-style: normal;
+    font-size: 26px;
+    color: #80182a;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .love-rhyme {
+    background: #eee1c2;
+    border-left: 3px solid #ba925c;
+    padding: 10px 12px;
+    margin: 12px 0 14px;
+    font-family: 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif;
+    font-style: italic;
     font-weight: 700;
-    color: var(--ink);
-    line-height: 1.45;
+    font-size: 18.8px;
+    line-height: 1.44;
+    color: #301a12;
   }
-  .letter-replay {
-    margin-top: 14px;
-    padding: 12px 22px;
+  .love-poem {
+    background: #faece8;
+    border: 2px solid #a84a58;
+    outline: 1px solid #ba925c;
+    outline-offset: -5px;
+    padding: 12px 12px;
+    margin: 14px 0;
+    text-align: center;
+    font-family: 'Marck Script', 'Segoe Script', Georgia, cursive;
+    font-style: normal;
+    font-size: 21px;
+    line-height: 1.4;
+    color: #301a12;
+  }
+  .love-closing {
+    text-align: center;
+    font-family: 'Marck Script', 'Segoe Script', Georgia, cursive;
+    font-style: normal;
+    font-size: 28px;
+    color: #80182a;
+    margin: 16px 0 10px;
+  }
+  .love-seal {
+    display: flex;
+    justify-content: center;
+    margin: 4px 0 8px;
+  }
+  .love-seal svg {
+    width: 34px;
+    height: 34px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 2px 3px rgba(48, 26, 18, 0.35));
+  }
+
+  .love-footer {
+    flex-shrink: 0;
+    background: #eee1c2;
+    border-top: 1px solid #ceaa7e;
+    text-align: center;
+    padding: 5px 10px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
     font-size: 15px;
-    font-weight: 900;
-    color: var(--ink);
-    background: var(--gold);
-    border: 4px solid var(--ink);
-    box-shadow: 4px 4px 0 var(--ink);
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.4s ease 1.0s;
+    color: #8a6248;
+    transition: opacity 0.3s ease;
   }
+  .love-footer.done { opacity: 0; pointer-events: none; padding: 0; height: 0; border: none; overflow: hidden; }
+
+  .letter-replay {
+    padding: 11px 28px;
+    font-family: 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #f9f1dc;
+    background: linear-gradient(180deg, #982438 0%, #7a1828 100%);
+    border: 2px solid #f2d488;
+    box-shadow: 0 4px 0 rgba(10, 4, 6, 0.72);
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.45s ease 0.65s, transform 0.15s ease;
+  }
+  .letter-replay:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(10, 4, 6, 0.72); }
   #letterOverlay.unfolded .letter-replay { opacity: 1; }
 
-  /* ===== МОДАЛЬНОЕ ОКНО ===== */
+    /* ===== МОДАЛЬНОЕ ОКНО ===== */
   #modalOverlay {
     position: absolute;
     inset: 0;
@@ -1130,14 +1241,51 @@
   </div>
 
   <div id="letterOverlay">
-    <div class="env-stage">
-      <div class="letter-paper">
-        <h2>С днём рождения!</h2>
-        <p id="finalLetterText">С днём рождения, Анапия! 🎉<br><br>(Скоро здесь появится твоё особенное поздравление!)</p>
-      </div>
-      <div class="env-body">
-        <div class="env-flap"></div>
-        <div class="env-seal">♥</div>
+    <div class="love-sheet-wrap">
+      <div class="love-sheet">
+        <div class="love-corner tl"></div>
+        <div class="love-corner tr"></div>
+        <div class="love-corner bl"></div>
+        <div class="love-corner br"></div>
+        <div class="love-header">
+          <h2>С днём рождения!</h2>
+          <div class="love-divider"></div>
+        </div>
+        <div class="love-scroll" id="finalLetterScroll">
+          <p class="love-greet">Дорогая Анапия, с днём рождения!</p>
+          <p>Раз ты читаешь это сообщение, значит, ты прошла мини-игру — надеюсь, тебе понравилось.</p>
+          <p>Как многого хочется пожелать, но я думаю, что слов о счастье, здоровье и успехе сегодня и так будет много. Хочется всё-таки выделиться среди всей этой гущи пожеланий и пожелать чего-то особенного.</p>
+          <p>Хочется, чтобы тебя всегда окружали замечательные люди, чтобы ты всегда была любима, чтобы улыбка никогда не сходила с твоего лица, чтобы ты всегда наслаждалась каждым прожитым днём и, самое главное, чтобы ты всегда была счастливой! Ой, я же не хотел повторяться, ну ладно, мне кажется, это простительно)</p>
+          <div class="love-rhyme">
+            И самое главное:<br>
+            Будь собой, не будь лапшой,<br>
+            Никогда не сдавайся!<br>
+            Упал — вставай, встал — упай,<br>
+            Упай — чокопай, не суди,<br>
+            Не гуди, не будай,<br>
+            Вада буди, дабуди-дабудай.
+          </div>
+          <p>Ну а если серьёзно, всегда сияй, ведь такой звезде, как ты, по-другому никак, и пускай этот свет пронзает всю тьму, окружающую нас. Свети, не угасай.</p>
+          <div class="love-poem">
+            «Смотрю в ночное небо я,<br>
+            Смотрю и вижу: звёзд полон небосвод.<br>
+            И целой жизни мне не хватит,<br>
+            Чтобы звёзды эти сосчитать.<br>
+            Но есть средь этой звёздной глади<br>
+            Звезда одна, что светит ярче,<br>
+            Звезда, что светит лишь для меня.»
+          </div>
+          <p class="love-closing">Ещё раз с днём рождения!</p>
+          <div class="love-seal" aria-hidden="true">
+            <svg viewBox="0 0 9 9" shape-rendering="crispEdges">
+              <path fill="#62101c" d="M2 0h5v1h1v1h1v5h-1v1h-1v1h-5v-1h-1v-1h-1v-5h1v-1h1z"/>
+              <path fill="#9e1c2c" d="M2 1h5v1h1v5h-1v1h-5v-1h-1v-5h1z"/>
+              <path fill="#cc3e4c" d="M2 2h5v1h1v3h-1v1h-5v-1h-1v-3h1z"/>
+              <path fill="#f2d488" d="M2 3h1v1h1v-1h1v1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="love-footer" id="loveScrollHint">листай письмо вниз ↓</div>
       </div>
     </div>
     <button id="replayAllBtn" class="letter-replay">Пройти заново</button>
@@ -1165,7 +1313,7 @@
       <div class="notif-sub">От: таинственный фанат</div>
       <button id="receiveBtn" class="receive-btn">Получить</button>
     </div>
-    <div style="position:absolute;bottom:10px;right:12px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.6);font-family:monospace;">v22</div>
+    <div style="position:absolute;bottom:10px;right:12px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.6);font-family:monospace;">v24</div>
   </div>
 
   <div id="suplexCutin"><img id="suplexCutinImg" src="" alt="СУПЕРУДАР" /><div class="comic-step" id="suplexComicStep">1 / 4</div><div class="cutin-caption" id="suplexCutinCaption">ПРОГИБ!</div><div class="cutin-flash"></div></div><div class="cutin-flash"></div></div>
@@ -2739,6 +2887,19 @@ openLetterBtn.addEventListener('click', () => {
   AudioEngine.duck('ending', 0.22, 250);
   setTimeout(() => AudioEngine.duck('ending', 0.55, 1600), 1400);
   openLetterBtnWrap.classList.remove('show');
+  const lScroll = document.getElementById('finalLetterScroll');
+  const lHint = document.getElementById('loveScrollHint');
+  if (lScroll) {
+    lScroll.scrollTop = 0;
+    if (lHint) {
+      lHint.classList.remove('done');
+      lScroll.onscroll = () => {
+        if (lScroll.scrollTop + lScroll.clientHeight >= lScroll.scrollHeight - 24) {
+          lHint.classList.add('done');
+        }
+      };
+    }
+  }
   letterOverlay.classList.add('open');
   setTimeout(() => {
     letterOverlay.classList.add('unfolded');
